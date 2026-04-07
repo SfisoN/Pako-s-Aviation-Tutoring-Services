@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pako's Aviation Tutoring | SACAA PPL Exam Preparation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1a3461;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --silver: #d0d6e0;
+    --white: #f8f9fc;
+    --text: #e8edf5;
+    --text-muted: #8a96aa;
+    --text-dim: #5a6478;
+    --accent: #4a90d9;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; font-weight: 500; line-height: 1.2; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--white); letter-spacing: 0.03em; }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 0.55rem 1.5rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(26,52,97,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 85% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0a1628 0%, #0f1e3a 40%, #0a1628 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-plane {
+    position: absolute; right: -4rem; bottom: 10%;
+    font-size: 28rem; opacity: 0.03; z-index: 0;
+    transform: rotate(-15deg);
+    user-select: none; pointer-events: none;
+    line-height: 1;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+  .hero-h1 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 500; color: var(--white);
+    line-height: 1.08; margin-bottom: 1.5rem;
+  }
+  .hero-h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-muted); font-weight: 300;
+    max-width: 520px; margin-bottom: 3rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.9rem 2.5rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: all 0.2s;
+    border: 1px solid var(--gold);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--silver);
+    padding: 0.9rem 2.5rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid rgba(208,214,224,0.25);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2.5rem; border-top: 1px solid rgba(201,168,76,0.15);
+    position: relative; z-index: 1;
+  }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 500; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--white); margin-bottom: 1rem; }
+  .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 540px; line-height: 1.8; }
+
+  /* TRUST BAR */
+  #trust {
+    padding: 2.5rem 4rem;
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .trust-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; justify-content: center; }
+  .trust-item { display: flex; align-items: center; gap: 0.6rem; }
+  .trust-icon { font-size: 1rem; color: var(--gold); }
+  .trust-text { font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.03em; }
+  .trust-divider { width: 1px; height: 28px; background: rgba(201,168,76,0.15); }
+
+  /* ABOUT */
+  #about { background: var(--navy-mid); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--navy-light) 0%, rgba(26,52,97,0.4) 100%);
+    border-radius: 4px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; position: relative; overflow: hidden;
+  }
+  .about-img-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,22,40,0.6) 0%, transparent 50%);
+  }
+  .about-img-badge {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--gold); color: var(--navy);
+    padding: 1rem 1.5rem; border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; font-weight: 600;
+    text-align: center; line-height: 1.3;
+    z-index: 2;
+  }
+  .about-img-badge span { display: block; font-size: 1.6rem; font-weight: 600; }
+  .about-text h2 { font-size: 2.8rem; margin-bottom: 1.5rem; }
+  .about-text p { color: var(--text-muted); margin-bottom: 1.2rem; }
+  .about-pillars { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .pillar { display: flex; gap: 1rem; align-items: flex-start; }
+  .pillar-icon { width: 36px; height: 36px; flex-shrink: 0; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 1rem; margin-top: 0.1rem; }
+  .pillar-text strong { display: block; color: var(--white); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .pillar-text span { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* SERVICES */
+  #services { background: var(--navy); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem; }
+  .subjects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.08); border-radius: 4px; overflow: hidden; }
+  .subject-card {
+    background: var(--navy-mid); padding: 1.75rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .subject-card:hover { background: var(--navy-light); }
+  .subject-num { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: var(--gold); opacity: 0.6; margin-bottom: 0.5rem; letter-spacing: 0.1em; }
+  .subject-name { font-size: 0.95rem; color: var(--white); font-weight: 500; margin-bottom: 0.4rem; }
+  .subject-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* PRICING */
+  #pricing { background: var(--navy-mid); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .pricing-card {
+    background: var(--navy); border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px; padding: 2.5rem;
+    position: relative; transition: border-color 0.25s, transform 0.2s;
+  }
+  .pricing-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-3px); }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, rgba(26,52,97,0.8) 0%, var(--navy) 100%);
+  }
+  .pricing-badge {
+    position: absolute; top: -0.6rem; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy);
+    padding: 0.2rem 1rem; border-radius: 2px;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pricing-type { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .pricing-price { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; color: var(--white); line-height: 1; margin-bottom: 0.25rem; }
+  .pricing-price sup { font-size: 1.5rem; vertical-align: super; color: var(--gold); }
+  .pricing-price span { font-size: 1rem; color: var(--text-muted); }
+  .pricing-desc { font-size: 0.82rem; color: var(--text-muted); margin: 1rem 0 1.5rem; line-height: 1.7; }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+  .pricing-features li { font-size: 0.82rem; color: var(--text-muted); display: flex; gap: 0.5rem; align-items: flex-start; }
+  .pricing-features li::before { content: '✓'; color: var(--gold); flex-shrink: 0; font-size: 0.8rem; margin-top: 0.1rem; }
+  .pricing-btn {
+    display: block; text-align: center; text-decoration: none;
+    padding: 0.8rem; border-radius: 2px;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.3); color: var(--gold);
+    transition: all 0.2s;
+  }
+  .pricing-card.featured .pricing-btn { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .pricing-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .pricing-note { text-align: center; margin-top: 2rem; font-size: 0.8rem; color: var(--text-dim); }
+
+  /* BOOKING */
+  #booking { background: var(--navy); }
+  .booking-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+  .booking-info h2 { margin-bottom: 1rem; }
+  .booking-info p { color: var(--text-muted); margin-bottom: 2rem; }
+  .contact-methods { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-method {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--navy-mid); border: 1px solid rgba(201,168,76,0.1); border-radius: 4px;
+    text-decoration: none; color: var(--text-muted); font-size: 0.85rem;
+    transition: border-color 0.2s;
+  }
+  .contact-method:hover { border-color: rgba(201,168,76,0.4); color: var(--silver); }
+  .contact-method-icon { width: 36px; height: 36px; border-radius: 2px; background: rgba(201,168,76,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .contact-method strong { display: block; color: var(--white); font-size: 0.82rem; margin-bottom: 0.1rem; }
+
+  /* BOOKING FORM */
+  .booking-form { background: var(--navy-mid); border: 1px solid rgba(201,168,76,0.15); border-radius: 4px; padding: 2.5rem; }
+  .form-title { font-size: 1.4rem; color: var(--white); margin-bottom: 0.4rem; font-family: 'Cormorant Garamond', serif; }
+  .form-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--navy); border: 1px solid rgba(201,168,76,0.15); border-radius: 2px;
+    color: var(--white); padding: 0.7rem 0.9rem; font-size: 0.88rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input::placeholder { color: var(--text-dim); }
+  .form-group select option { background: var(--navy-mid); }
+  .form-submit {
+    width: 100%; padding: 0.95rem; background: var(--gold); color: var(--navy);
+    border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--navy-mid); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .testimonial-card {
+    background: var(--navy); border: 1px solid rgba(201,168,76,0.08); border-radius: 4px;
+    padding: 2rem; position: relative;
+  }
+  .testimonial-quote { font-size: 3rem; color: var(--gold); opacity: 0.3; line-height: 1; font-family: 'Cormorant Garamond', serif; position: absolute; top: 1rem; right: 1.5rem; }
+  .testimonial-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testimonial-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 500; color: var(--navy); flex-shrink: 0; }
+  .testimonial-name { font-size: 0.85rem; color: var(--white); font-weight: 500; }
+  .testimonial-detail { font-size: 0.75rem; color: var(--text-dim); }
+  .testimonial-stars { display: flex; gap: 2px; margin-bottom: 1rem; }
+  .star { color: var(--gold); font-size: 0.75rem; }
+
+  /* FOOTER */
+  footer {
+    background: #060e1c; border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3.5rem 4rem 2rem;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.8; max-width: 280px; }
+  .footer-col h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--silver); margin-bottom: 1.2rem; font-weight: 500; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { color: var(--text-muted); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(201,168,76,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.78rem; color: var(--text-dim); }
+  .footer-reg { font-size: 0.75rem; color: var(--text-dim); }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25d366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    text-decoration: none; font-size: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    #trust { padding: 2rem 1.5rem; }
+    .about-grid, .booking-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .form-row { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+    footer { padding: 3rem 1.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">✈</div>
+    <span class="nav-logo-text">Pako's <span>Aviation</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Subjects</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Students</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book a Session</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-plane">✈</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">SACAA PPL Examination Preparation</p>
+    <h1 class="hero-h1">Ace Your<br><em>Aviation</em><br>Exams.</h1>
+    <p class="hero-sub">Expert one-on-one tutoring for South Africa's SACAA Private Pilot License ground school exams. From Navigation to Meteorology — learn from a licensed pilot who's been exactly where you are.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book Free Consultation</a>
+      <a href="#services" class="btn-outline">View Subjects</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">8</div>
+      <div class="stat-label">Exams in 1 Month</div>
+    </div>
+    <div>
+      <div class="stat-num">R75</div>
+      <div class="stat-label">Starting per Hour</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Personalised Sessions</div>
+    </div>
+    <div>
+      <div class="stat-num">PTA</div>
+      <div class="stat-label">Face-to-Face & Online</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-icon">✈</span>
+      <span class="trust-text">SACAA-Licensed Private Pilot</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">📍</span>
+      <span class="trust-text">Based in Pretoria, Gauteng</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">💻</span>
+      <span class="trust-text">Face-to-Face & Online Available</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">💬</span>
+      <span class="trust-text">WhatsApp Accessible</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">🕐</span>
+      <span class="trust-text">Flexible Scheduling</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-frame">
+          <span style="font-size:6rem; z-index:1;">🧑🏾‍✈️</span>
+        </div>
+        <div class="about-img-badge">
+          <span>PPL</span>
+          SACAA Licensed<br>Private Pilot
+        </div>
+      </div>
+      <div class="about-text fade-up">
+        <p class="section-eyebrow">About Your Tutor</p>
+        <h2 class="section-title">Meet Pako — <em>Pilot & Educator</em></h2>
+        <p>Having navigated the exact same SACAA examinations you're preparing for, Pako brings something no generic ground school can offer: lived experience. He knows where students struggle, what examiners look for, and how to make complex aviation theory click.</p>
+        <p>Pako completed his own PPL training in South Africa, sitting and passing all required SACAA ground school subjects. His teaching approach is rooted in visual, practical explanations that transform dense theory into memorable, exam-ready knowledge.</p>
+        <div class="about-pillars">
+          <div class="pillar fade-up">
+            <div class="pillar-icon">🎯</div>
+            <div class="pillar-text">
+              <strong>Exam-Focused Strategy</strong>
+              <span>Sessions are built around SACAA question bank patterns and examiner preferences.</span>
+            </div>
+          </div>
+          <div class="pillar fade-up">
+            <div class="pillar-icon">👁️</div>
+            <div class="pillar-text">
+              <strong>Visual Learning Methods</strong>
+              <span>Diagrams, real-world scenarios, and step-by-step walkthroughs replace rote memorisation.</span>
+            </div>
+          </div>
+          <div class="pillar fade-up">
+            <div class="pillar-icon">⚡</div>
+            <div class="pillar-text">
+              <strong>Accelerated Progress</strong>
+              <span>Students have cleared all 8 PPL subjects within a single month with the right guidance.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <p class="section-eyebrow">Subjects Covered</p>
+        <h2 class="section-title">All SACAA PPL Ground School<br>Subjects in One Place</h2>
+      </div>
+      <a href="#booking" class="btn-primary">Start Today</a>
+    </div>
+    <div class="subjects-grid">
+      <div class="subject-card fade-up">
+        <div class="subject-num">01</div>
+        <div class="subject-name">Air Law</div>
+        <div class="subject-desc">SACAA regulations, aviation law, pilot responsibilities, and airspace rules for South African operations.</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="subject-num">02</div>
+        <div class="subject-name">Navigation</div>
+        <div class="subject-desc">VFR navigation, chart reading, dead reckoning, radio navigation aids, and practical flight planning calculations.</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="subject-num">03</div>
+        <div class="subject-name">Meteorology</div>
+        <div class="subject-desc">Weather systems, TAFs, METARs, cloud types, icing, turbulence, and weather-related flight decision making.</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="subject-num">04</div>
+        <div class="subject-name">Aerodynamics & Principles of Flight</div>
+        <div class="subject-desc">Lift, drag, thrust, weight, aerofoil theory, stalls, and aircraft performance fundamentals.</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="subject-num">05</div>
+        <div class="subject-name">Aircraft General Knowledge (AGK)</div>
+        <div class="subject-desc">Airframe, engines, fuel systems, electrical systems, instruments, and aircraft limitations.</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="subject-num">06</div>
+        <div class="subject-name">Human Performance (HPA)</div>
+        <div class="subject-desc">Hypoxia, spatial disorientation, fatigue, stress, and human factors in aviation safety.</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="subject-num">07</div>
+        <div class="subject-name">Radio Telephony (RT)</div>
+        <div class="subject-desc">Standard phraseology, ATC communications, ICAO alphabet, and practical radio procedures.</div>
+      </div>
+      <div class="subject-card fade-up">
+        <div class="subject-num">08</div>
+        <div class="subject-name">Aviation Theory General (ATG)</div>
+        <div class="subject-desc">A comprehensive review across all subject areas covering commonly tested integrated knowledge.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:0.5rem;">
+      <p class="section-eyebrow" style="justify-content:center;">Investment in Your Wings</p>
+      <h2 class="section-title">Transparent, Affordable Pricing</h2>
+      <p class="section-sub" style="margin: 0 auto;">No hidden costs. No group class confusion. Just focused, one-on-one time with a qualified pilot — at a fraction of formal ground school fees.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-up">
+        <div class="pricing-type">Online Sessions</div>
+        <div class="pricing-price"><sup>R</sup>75<span>/hr</span></div>
+        <div class="pricing-desc">Full tutoring via video call. Perfect for students outside Pretoria or those with a busy schedule.</div>
+        <ul class="pricing-features">
+          <li>All 8 PPL subjects available</li>
+          <li>Session notes sent after each call</li>
+          <li>Screen-share for diagrams & charts</li>
+          <li>Flexible time slots</li>
+          <li>WhatsApp follow-up support</li>
+        </ul>
+        <a href="#booking" class="pricing-btn">Book Online Session</a>
+      </div>
+      <div class="pricing-card featured fade-up">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-type">Face-to-Face — Pretoria</div>
+        <div class="pricing-price"><sup>R</sup>150<span>/hr</span></div>
+        <div class="pricing-desc">In-person tutoring in Pretoria. Hands-on with physical charts, instruments, and printed materials.</div>
+        <ul class="pricing-features">
+          <li>All 8 PPL subjects available</li>
+          <li>Physical charts & study aids</li>
+          <li>Practical instrument walkthroughs</li>
+          <li>Personalised exam prep plan</li>
+          <li>WhatsApp follow-up support</li>
+        </ul>
+        <a href="#booking" class="pricing-btn">Book In-Person Session</a>
+      </div>
+      <div class="pricing-card fade-up">
+        <div class="pricing-type">Intensive Package</div>
+        <div class="pricing-price"><sup>R</sup>125<span>/hr</span></div>
+        <div class="pricing-desc">Commit to a block of 10+ hours (online or in-person) and unlock a discounted blended rate.</div>
+        <ul class="pricing-features">
+          <li>Minimum 10-hour block booking</li>
+          <li>Structured multi-subject syllabus</li>
+          <li>Progress tracking each session</li>
+          <li>Mock exam papers included</li>
+          <li>Priority scheduling</li>
+        </ul>
+        <a href="#booking" class="pricing-btn">Enquire About Package</a>
+      </div>
+    </div>
+    <p class="pricing-note">All sessions invoiced in ZAR. Payment via EFT, Yoco, or PayFast. First 30-minute consultation is free.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <p class="section-eyebrow">Student Stories</p>
+    <h2 class="section-title">From Zero to Passed</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">I had been struggling with Navigation for weeks. After just two sessions with Pako, everything clicked. He explains with real-world examples that actually make sense.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TM</div>
+          <div>
+            <div class="testimonial-name">Thabo M.</div>
+            <div class="testimonial-detail">Passed Navigation — First Attempt</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">Cleared all 8 PPL exams in under 5 weeks. Pako kept every session focused and never let me waste time on things that weren't going to be tested. Highly recommended.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">KS</div>
+          <div>
+            <div class="testimonial-name">Keitumetse S.</div>
+            <div class="testimonial-detail">8 Exams Passed in 5 Weeks</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">The price compared to a proper ground school is unbelievable. But the quality is even better because it's just you and Pako, and he adjusts to how you learn.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LD</div>
+          <div>
+            <div class="testimonial-name">Lerato D.</div>
+            <div class="testimonial-detail">Online Student, Cape Town</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="booking-info">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title">Ready to Start<br>Your Journey?</h2>
+        <p>Book a free 30-minute consultation. There's no commitment — just an honest conversation about where you are and how Pako can help you reach your PPL goals.</p>
+        <div class="contact-methods">
+          <a href="https://wa.me/27000000000" class="contact-method">
+            <div class="contact-method-icon">💬</div>
+            <div>
+              <strong>WhatsApp Pako</strong>
+              Quickest way to get a response
+            </div>
+          </a>
+          <a href="mailto:pako@pakosaviation.co.za" class="contact-method">
+            <div class="contact-method-icon">✉️</div>
+            <div>
+              <strong>Email</strong>
+              pako@pakosaviation.co.za
+            </div>
+          </a>
+          <div class="contact-method">
+            <div class="contact-method-icon">📍</div>
+            <div>
+              <strong>Location</strong>
+              Pretoria, Gauteng (+ Online)
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form">
+        <div class="form-title">Book a Free Consultation</div>
+        <div class="form-sub">Fill in your details and Pako will reach out within 24 hours to confirm your slot.</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Thabo">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Molefe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number</label>
+          <input type="tel" placeholder="+27 000 000 0000">
+        </div>
+        <div class="form-group">
+          <label>Session Type</label>
+          <select>
+            <option value="">Select a session type...</option>
+            <option>Free 30-min Consultation</option>
+            <option>Online Session (R75/hr)</option>
+            <option>In-Person — Pretoria (R150/hr)</option>
+            <option>Intensive Package (10+ hrs)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Subject(s) of Interest</label>
+          <select>
+            <option value="">Select a subject...</option>
+            <option>Air Law</option>
+            <option>Navigation</option>
+            <option>Meteorology</option>
+            <option>Aerodynamics / Principles of Flight</option>
+            <option>Aircraft General Knowledge (AGK)</option>
+            <option>Human Performance (HPA)</option>
+            <option>Radio Telephony (RT)</option>
+            <option>All Subjects / Full PPL Prep</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea rows="3" placeholder="Tell Pako where you're at and what you're finding difficult..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">Send Booking Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" style="display:inline-flex; margin-bottom:0.5rem;">
+          <div class="nav-logo-icon">✈</div>
+          <span class="nav-logo-text" style="font-size:1rem;">Pako's <span>Aviation</span></span>
+        </a>
+        <p>SACAA PPL ground school tutoring for South African student pilots. Pretoria-based, available nationwide online.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Pako</a></li>
+          <li><a href="#services">Subjects</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Student Reviews</a></li>
+          <li><a href="#booking">Book a Session</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/27000000000">WhatsApp</a></li>
+          <li><a href="mailto:pako@pakosaviation.co.za">Email</a></li>
+          <li><a href="#">Pretoria, Gauteng</a></li>
+          <li><a href="#">Online Nationwide</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Pako's Aviation Tutoring. All rights reserved.</div>
+      <div class="footer-reg">SACAA-Licensed PPL | Pretoria, South Africa</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/27000000000" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.padding = '0.75rem 4rem';
+    } else {
+      navbar.style.padding = '1.25rem 4rem';
+    }
+  });
+
+  // Form submit handler
+  function handleSubmit(btn) {
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Request Sent — Pako will be in touch!';
+      btn.style.background = '#2a7a4e';
+    }, 1400);
+  }
+</script>
+</body>
+</html>
